@@ -7,7 +7,17 @@ import org.junit.jupiter.api.Test;
 class DupjAppTest {
 
     @Test
-    void applicationStarts() {
+    void missingCommand() {
         assertDoesNotThrow(() -> DupjApp.main(new String[] {}));
+    }
+
+    @Test
+    void unknownCommand() {
+        assertDoesNotThrow(() -> DupjApp.main(new String[] { "unknown" }));
+    }
+
+    @Test
+    void helpCommand() {
+        assertDoesNotThrow(() -> DupjApp.main(new String[] { "help" }));
     }
 }
